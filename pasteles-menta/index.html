@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Pasteles Menta · Dulzura artesanal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="#inicio">
+        <img src="assets/img/logo.png" alt="Logo" width="60" height="60" class="me-2 logo-img" onerror="this.style.display='none'">
+        <span>Pasteles Menta</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#personalizar">Personalizar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#promociones">Promociones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonios">Testimonios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes somos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ubicacion">Ubicación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item ms-lg-3">
+            <button id="themeToggle" class="btn btn-outline-secondary rounded-pill px-3 py-1 border-0 shadow-sm theme-toggle-btn">
+              <i class="bi bi-moon-stars"></i>
+              <span class="d-md-inline d-none ms-1">Tema</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="inicio" class="hero-section d-flex align-items-center">
+      <div class="container position-relative text-center text-md-start">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <span class="badge bg-soft-mint text-dark mb-3 px-4 py-2 rounded-pill">🌸 Frescura natural · El Alto</span>
+            <h1 class="display-3 fw-bold">Pasteles Menta</h1>
+            <p class="lead fs-3 fw-light">Sabor que refresca · Pasteles artesanales con esencia de menta y amor</p>
+            <div class="d-flex gap-3 mt-4 flex-wrap justify-content-center justify-content-md-start">
+              <a href="#productos" class="btn btn-mint btn-lg px-4 py-2 rounded-pill shadow-sm">Ver delicias <i class="bi bi-arrow-right-circle ms-2"></i></a>
+              <a href="https://wa.me/59175884984" target="_blank" class="btn btn-outline-light btn-lg px-4 py-2 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a>
+            </div>
+            <div class="row mt-5 g-3">
+              <div class="col-4"><div class="text-center"><h3 class="fw-bold mb-0 hero-stat">500+</h3><small class="hero-stat-text">Pasteles vendidos</small></div></div>
+              <div class="col-4"><div class="text-center"><h3 class="fw-bold mb-0 hero-stat">4.9</h3><small class="hero-stat-text">★★★★★</small></div></div>
+              <div class="col-4"><div class="text-center"><h3 class="fw-bold mb-0 hero-stat">24h</h3><small class="hero-stat-text">Delivery</small></div></div>
+            </div>
+          </div>
+          <div class="col-lg-6 d-none d-lg-block">
+            <div class="position-relative">
+              <img src="https://images.pexels.com/photos/1854652/pexels-photo-1854652.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop" alt="Pastel de menta" class="img-fluid rounded-4 shadow-lg hero-cake-img">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+    </section>
+
+    <!-- ==================== CARACTERÍSTICAS ==================== -->
+    <section class="py-5 bg-light-mint">
+      <div class="container py-3">
+        <div class="row g-4 text-center">
+          <div class="col-md-4"><div class="p-4"><i class="bi bi-heart-pulse fs-1 text-mint mb-3"></i><h4 class="fw-bold feature-title">100% Natural</h4><p class="feature-text">Sin conservantes ni colorantes artificiales</p></div></div>
+          <div class="col-md-4"><div class="p-4"><i class="bi bi-truck fs-1 text-mint mb-3"></i><h4 class="fw-bold feature-title">Delivery en El Alto</h4><p class="feature-text">Zona 16 de Julio y alrededores</p></div></div>
+          <div class="col-md-4"><div class="p-4"><i class="bi bi-shield-check fs-1 text-mint mb-3"></i><h4 class="fw-bold feature-title">Calidad Garantizada</h4><p class="feature-text">Si no te encanta, te devolvemos tu dinero</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCTOS ==================== -->
+    <section id="productos" class="py-5">
+      <div class="container py-3">
+        <div class="text-center mb-5">
+          <span class="badge bg-mint-soft text-dark mb-2 px-4 py-2 rounded-pill">🍃 Nuestra vitrina</span>
+          <h2 class="display-5 fw-semibold section-title">Productos estrella</h2>
+          <p class="section-text fs-5">Hechos a mano, con ingredientes de primera</p>
+        </div>
+
+        <div class="row g-4" id="productosDestacados">
+          <!-- Producto 1 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-hover product-card">
+              <div class="position-relative">
+                <img src="https://images.pexels.com/photos/1854652/pexels-photo-1854652.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Torta Menta">
+                <span class="position-absolute top-0 end-0 badge bg-danger m-2">Nuevo</span>
+              </div>
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold product-title">Torta Menta</h5>
+                <p class="card-text product-description">Bizcocho de menta fresca, relleno de ganache de chocolate blanco.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="fs-4 fw-bold text-mint">Bs. 120</span>
+                  <span class="badge bg-soft-mint text-dark px-3 py-2">6-8 porciones</span>
+                </div>
+                <a href="https://wa.me/59175884984?text=Hola%20quiero%20pedir%20la%20Torta%20Menta" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a>
+              </div>
+            </div>
+          </div>
+          <!-- Producto 2 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-hover product-card">
+              <div class="position-relative">
+                <img src="https://images.pexels.com/photos/4099127/pexels-photo-4099127.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Red Velvet">
+                <span class="position-absolute top-0 end-0 badge bg-warning text-dark m-2">Popular</span>
+              </div>
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold product-title">Red Velvet</h5>
+                <p class="card-text product-description">Clásico terciopelo rojo con crema de queso y frutos rojos.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="fs-4 fw-bold text-mint">Bs. 130</span>
+                  <span class="badge bg-soft-mint text-dark px-3 py-2">8-10 porciones</span>
+                </div>
+                <a href="https://wa.me/59175884984?text=Hola%20quiero%20pedir%20el%20Red%20Velvet" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a>
+              </div>
+            </div>
+          </div>
+          <!-- Producto 3 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-hover product-card">
+              <div class="position-relative">
+                <img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Cheesecake">
+              </div>
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold product-title">Cheesecake de Maracuyá</h5>
+                <p class="card-text product-description">Suave cheesecake con coulis de maracuyá y base de galleta.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="fs-4 fw-bold text-mint">Bs. 100</span>
+                  <span class="badge bg-soft-mint text-dark px-3 py-2">6 porciones</span>
+                </div>
+                <a href="https://wa.me/59175884984?text=Hola%20quiero%20pedir%20el%20Cheesecake%20de%20Maracuyá" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a>
+              </div>
+            </div>
+          </div>
+          <!-- Producto 4 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-hover product-card">
+              <div class="position-relative">
+                <img src="https://images.pexels.com/photos/353347/pexels-photo-353347.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Selva Negra">
+                <span class="position-absolute top-0 end-0 badge bg-success m-2">Vegano</span>
+              </div>
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold product-title">Selva Negra</h5>
+                <p class="card-text product-description">Bizcocho de chocolate, cerezas, crema chantilly y virutas.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="fs-4 fw-bold text-mint">Bs. 125</span>
+                  <span class="badge bg-soft-mint text-dark px-3 py-2">8 porciones</span>
+                </div>
+                <a href="https://wa.me/59175884984?text=Hola%20quiero%20pedir%20la%20Selva%20Negra" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a>
+              </div>
+            </div>
+          </div>
+          <!-- Producto 5 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-hover product-card">
+              <div class="position-relative">
+                <img src="https://images.pexels.com/photos/1211887/pexels-photo-1211887.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Pie de Limón">
+              </div>
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold product-title">Pie de Limón</h5>
+                <p class="card-text product-description">Masa quebrada, crema de limón y merengue italiano.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="fs-4 fw-bold text-mint">Bs. 90</span>
+                  <span class="badge bg-soft-mint text-dark px-3 py-2">6 porciones</span>
+                </div>
+                <a href="https://wa.me/59175884984?text=Hola%20quiero%20pedir%20el%20Pie%20de%20Limón" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a>
+              </div>
+            </div>
+          </div>
+          <!-- Producto 6 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-hover product-card">
+              <div class="position-relative">
+                <img src="https://images.pexels.com/photos/3026810/pexels-photo-3026810.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Mil Hojas">
+              </div>
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold product-title">Mil Hojas</h5>
+                <p class="card-text product-description">Capas de hojaldre, crema pastelera y dulce de leche.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="fs-4 fw-bold text-mint">Bs. 110</span>
+                  <span class="badge bg-soft-mint text-dark px-3 py-2">8 porciones</span>
+                </div>
+                <a href="https://wa.me/59175884984?text=Hola%20quiero%20pedir%20el%20Mil%20Hojas" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catálogo oculto -->
+        <div class="row g-4 mt-3" id="catalogoCompleto" style="display: none;">
+          <!-- 7: Torta Chocolate -->
+          <div class="col-md-6 col-lg-4"><div class="card h-100 border-0 shadow-hover product-card"><div class="position-relative"><img src="https://images.pexels.com/photos/353347/pexels-photo-353347.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Chocolate"><span class="position-absolute top-0 end-0 badge bg-info m-2">Clásico</span></div><div class="card-body text-center"><h5 class="card-title fw-bold product-title">Torta de Chocolate</h5><p class="card-text product-description">Bizcocho de chocolate belga con relleno de trufa.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="fs-4 fw-bold text-mint">Bs. 140</span><span class="badge bg-soft-mint text-dark px-3 py-2">8-10 porciones</span></div><a href="https://wa.me/59175884984" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a></div></div>
+          <!-- 8: Cupcakes -->
+          <div class="col-md-6 col-lg-4"><div class="card h-100 border-0 shadow-hover product-card"><div class="position-relative"><img src="https://images.pexels.com/photos/1854652/pexels-photo-1854652.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Cupcakes"></div><div class="card-body text-center"><h5 class="card-title fw-bold product-title">Cupcakes de Menta (x6)</h5><p class="card-text product-description">Cupcakes esponjosos con frosting de menta.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="fs-4 fw-bold text-mint">Bs. 60</span><span class="badge bg-soft-mint text-dark px-3 py-2">6 unidades</span></div><a href="https://wa.me/59175884984" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a></div></div>
+          <!-- 9: Tarta Frutas -->
+          <div class="col-md-6 col-lg-4"><div class="card h-100 border-0 shadow-hover product-card"><div class="position-relative"><img src="https://images.pexels.com/photos/4109992/pexels-photo-4109992.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Tarta"><span class="position-absolute top-0 end-0 badge bg-success m-2">Saludable</span></div><div class="card-body text-center"><h5 class="card-title fw-bold product-title">Tarta de Frutas</h5><p class="card-text product-description">Base de masa quebrada y frutas frescas.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="fs-4 fw-bold text-mint">Bs. 95</span><span class="badge bg-soft-mint text-dark px-3 py-2">6 porciones</span></div><a href="https://wa.me/59175884984" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a></div></div>
+          <!-- 10: Rollo Canela -->
+          <div class="col-md-6 col-lg-4"><div class="card h-100 border-0 shadow-hover product-card"><div class="position-relative"><img src="https://images.pexels.com/photos/1284200/pexels-photo-1284200.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Rollo"></div><div class="card-body text-center"><h5 class="card-title fw-bold product-title">Rollo de Canela</h5><p class="card-text product-description">Esponjoso rollo con glaseado de queso crema.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="fs-4 fw-bold text-mint">Bs. 35</span><span class="badge bg-soft-mint text-dark px-3 py-2">Individual</span></div><a href="https://wa.me/59175884984" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a></div></div>
+          <!-- 11: Galletas -->
+          <div class="col-md-6 col-lg-4"><div class="card h-100 border-0 shadow-hover product-card"><div class="position-relative"><img src="https://images.pexels.com/photos/4099127/pexels-photo-4099127.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Galletas"></div><div class="card-body text-center"><h5 class="card-title fw-bold product-title">Galletas de Menta (x12)</h5><p class="card-text product-description">Galletas crujientes con chispas de chocolate.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="fs-4 fw-bold text-mint">Bs. 45</span><span class="badge bg-soft-mint text-dark px-3 py-2">12 unidades</span></div><a href="https://wa.me/59175884984" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a></div></div>
+          <!-- 12: Brownie -->
+          <div class="col-md-6 col-lg-4"><div class="card h-100 border-0 shadow-hover product-card"><div class="position-relative"><img src="https://images.pexels.com/photos/3026810/pexels-photo-3026810.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" class="card-img-top" alt="Brownie"></div><div class="card-body text-center"><h5 class="card-title fw-bold product-title">Brownie con Nueces</h5><p class="card-text product-description">Brownie de chocolate oscuro con nueces.</p><div class="d-flex justify-content-between align-items-center mt-3"><span class="fs-4 fw-bold text-mint">Bs. 40</span><span class="badge bg-soft-mint text-dark px-3 py-2">Individual</span></div><a href="https://wa.me/59175884984" target="_blank" class="btn btn-outline-mint w-100 mt-3 rounded-pill"><i class="bi bi-whatsapp me-2"></i>Pedir ahora</a></div></div>
+        </div>
+
+        <div class="text-center mt-5">
+          <button id="btnCatalogo" class="btn btn-mint btn-lg rounded-pill px-5" onclick="toggleCatalogo()">
+            <span id="btnCatalogoText">Ver catálogo completo</span> <i class="bi bi-arrow-down ms-2" id="btnCatalogoIcon"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PERSONALIZAR ==================== -->
+    <section id="personalizar" class="py-5 bg-light-mint">
+      <div class="container py-3 text-center">
+        <span class="badge bg-mint-soft text-dark mb-3 px-4 py-2 rounded-pill">🎨 Crea tu pastel</span>
+        <h2 class="display-5 fw-semibold section-title mb-3">¿Quieres algo especial?</h2>
+        <p class="section-text fs-5 mb-4">Personaliza tu pastel a tu gusto: tamaño, sabor, cobertura y mensaje</p>
+        <a href="personalizar.html" class="btn btn-mint btn-lg rounded-pill px-5 shadow-sm"><i class="bi bi-palette2 me-2"></i>Personalizar ahora</a>
+      </div>
+    </section>
+
+    <!-- ==================== PROMOCIONES ==================== -->
+    <section id="promociones" class="py-5">
+      <div class="container py-3">
+        <div class="text-center mb-5">
+          <span class="badge bg-mint-soft text-dark mb-2 px-4 py-2 rounded-pill">🎁 Ofertas frescas</span>
+          <h2 class="display-5 fw-semibold section-title">Promociones especiales</h2>
+          <p class="section-text fs-5">Endulza tu día (y tu cartera)</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="promo-card p-4 p-xl-5 rounded-4 shadow-sm h-100 d-flex flex-column justify-content-center position-relative overflow-hidden">
+              <div class="position-absolute top-0 end-0 p-3"><i class="bi bi-tag-fill fs-1 text-mint opacity-25"></i></div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-calendar-heart fs-1 text-mint"></i>
+                <h3 class="fw-bold mb-0 promo-title">Martes de menta</h3>
+              </div>
+              <p class="fs-5 promo-text">15% dto. en toda la línea de tortas de menta y chocolate. Válido todos los martes.</p>
+              <span class="badge promo-badge align-self-start px-4 py-2 rounded-pill mt-2">Código: MENTA15</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="promo-card p-4 p-xl-5 rounded-4 shadow-sm h-100 d-flex flex-column justify-content-center position-relative overflow-hidden">
+              <div class="position-absolute top-0 end-0 p-3"><i class="bi bi-gift-fill fs-1 text-mint opacity-25"></i></div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <i class="bi bi-gift-fill fs-1 text-mint"></i>
+                <h3 class="fw-bold mb-0 promo-title">2x1 en porciones</h3>
+              </div>
+              <p class="fs-5 promo-text">Lleva dos porciones individuales y paga solo una. Lunes a viernes de 15 a 18 h.</p>
+              <span class="badge promo-badge align-self-start px-4 py-2 rounded-pill mt-2">Solo en local</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 p-4 bg-soft-mint rounded-4 text-center shadow-sm position-relative overflow-hidden">
+          <i class="bi bi-truck fs-1 text-mint me-2"></i>
+          <span class="fw-bold fs-4 delivery-title">Delivery gratis en compras sobre Bs. 180</span>
+          <p class="mb-0 mt-2 delivery-text">Zona 16 de Julio · Teleférico Línea Azul - Estación Plaza Libertad</p>
+          <div class="position-absolute top-0 start-0 p-3 opacity-25"><i class="bi bi-box-seam fs-1"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIOS ==================== -->
+    <section id="testimonios" class="py-5 bg-light-mint">
+      <div class="container py-3">
+        <div class="text-center mb-5">
+          <span class="badge bg-mint-soft text-dark mb-2 px-4 py-2 rounded-pill">💬 Testimonios</span>
+          <h2 class="display-5 fw-semibold section-title">Lo que dicen nuestros clientes</h2>
+          <p class="section-text fs-5">La satisfacción de nuestros clientes es nuestra mejor receta</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <!-- Testimonio 1 -->
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm testimonial-card">
+              <div class="card-body text-center p-4 d-flex flex-column">
+                <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" class="rounded-circle mb-3 mx-auto" width="80" height="80" alt="Cliente" style="object-fit: cover;">
+                <div class="mb-2 text-warning fs-5">★★★★★</div>
+                <p class="card-text testimonial-text flex-grow-1">"La torta de menta es espectacular. Vivo por la 16 de Julio y llegó rapidísimo."</p>
+                <h6 class="fw-bold mb-0 testimonial-name">María García</h6>
+                <small class="testimonial-role">Cliente frecuente · Zona 16 de Julio</small>
+              </div>
+            </div>
+          </div>
+          <!-- Testimonio 2 -->
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm testimonial-card">
+              <div class="card-body text-center p-4 d-flex flex-column">
+                <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" class="rounded-circle mb-3 mx-auto" width="80" height="80" alt="Cliente" style="object-fit: cover;">
+                <div class="mb-2 text-warning fs-5">★★★★★</div>
+                <p class="card-text testimonial-text flex-grow-1">"El red velvet es el mejor. El delivery hasta la Ceja fue puntual."</p>
+                <h6 class="fw-bold mb-0 testimonial-name">Carlos Rodríguez</h6>
+                <small class="testimonial-role">Chef pastelero · El Alto</small>
+              </div>
+            </div>
+          </div>
+          <!-- Testimonio 3 -->
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm testimonial-card">
+              <div class="card-body text-center p-4 d-flex flex-column">
+                <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" class="rounded-circle mb-3 mx-auto" width="80" height="80" alt="Cliente" style="object-fit: cover;">
+                <div class="mb-2 text-warning fs-5">★★★★☆</div>
+                <p class="card-text testimonial-text flex-grow-1">"Excelente servicio por WhatsApp. La cheesecake de maracuyá es mi favorita."</p>
+                <h6 class="fw-bold mb-0 testimonial-name">Ana Martínez</h6>
+                <small class="testimonial-role">Food blogger · Zona Norte</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIÉNES SOMOS ==================== -->
+    <section id="quienes-somos" class="py-5">
+      <div class="container py-3">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="badge bg-mint-soft text-dark mb-3 px-4 py-2 rounded-pill">✨ Nuestra historia</span>
+            <h2 class="display-5 fw-semibold mb-4 section-title">Conoce a Pasteles Menta</h2>
+            <p class="fs-5 about-text">Nacimos en 2018 en la <strong>Zona 16 de Julio</strong> de El Alto. Cada pastel es una obra única, con ingredientes frescos y mucha dedicación.</p>
+            <p class="fs-5 about-text">Estamos ubicados cerca del <strong>Teleférico Línea Azul - Estación Plaza Libertad</strong>, ¡ven a visitarnos!</p>
+            <div class="mt-4"><i class="bi bi-heart-fill text-mint me-1"></i><i class="bi bi-heart-fill text-mint me-1"></i><i class="bi bi-heart-fill text-mint"></i><span class="ms-2 fw-medium about-highlight">+1.200 clientes felices en El Alto</span></div>
+            <div class="mt-4"><a href="#ubicacion" class="btn btn-mint rounded-pill px-4"><i class="bi bi-geo-alt me-2"></i>Ver ubicación</a></div>
+          </div>
+          <div class="col-lg-6">
+            <img src="https://images.pexels.com/photos/1721934/pexels-photo-1721934.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Equipo" class="img-fluid rounded-4 shadow-lg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UBICACIÓN ==================== -->
+    <section id="ubicacion" class="py-5 bg-light-mint">
+      <div class="container py-3">
+        <div class="text-center mb-5">
+          <span class="badge bg-mint-soft text-dark mb-2 px-4 py-2 rounded-pill">📍 Encuéntranos</span>
+          <h2 class="display-5 fw-semibold section-title">Nuestra ubicación</h2>
+          <p class="section-text fs-5">Zona 16 de Julio · Teleférico Línea Azul - Estación Plaza Libertad</p>
+        </div>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-sm">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.5!2d-68.2!3d-16.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDMwJzAwLjAiUyA2OMKwMTInMDAuMCJX!5e0!3m2!1ses!2sbo!4v1234567890" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-4 ubicacion-card">
+              <h4 class="fw-bold mb-3 ubicacion-heading"><i class="bi bi-geo-alt-fill text-mint me-2"></i>Dirección</h4>
+              <p class="fs-5 mb-2 ubicacion-text">📍 <strong>Zona 16 de Julio</strong></p>
+              <p class="ubicacion-muted mb-2">Calle principal, a 2 cuadras del Teleférico Línea Azul</p>
+              <p class="ubicacion-muted mb-2">Estación Plaza Libertad · El Alto · La Paz · Bolivia</p>
+              <hr>
+              <h5 class="fw-bold mb-3 ubicacion-heading"><i class="bi bi-clock text-mint me-2"></i>Horario de atención</h5>
+              <table class="table table-borderless ubicacion-table">
+                <tr><td class="fw-semibold ps-0 ubicacion-text">Lunes a Viernes</td><td class="text-end ubicacion-text">9:00 - 20:00</td></tr>
+                <tr><td class="fw-semibold ps-0 ubicacion-text">Sábados</td><td class="text-end ubicacion-text">10:00 - 18:00</td></tr>
+                <tr><td class="fw-semibold ps-0 ubicacion-text">Domingos</td><td class="text-end ubicacion-muted">Cerrado</td></tr>
+              </table>
+              <hr>
+              <h5 class="fw-bold mb-3 ubicacion-heading"><i class="bi bi-truck text-mint me-2"></i>Zonas de delivery</h5>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge zona-badge px-3 py-2">16 de Julio</span>
+                <span class="badge zona-badge px-3 py-2">Ceja</span>
+                <span class="badge zona-badge px-3 py-2">Villa Adela</span>
+                <span class="badge zona-badge px-3 py-2">Ballivián</span>
+                <span class="badge zona-badge px-3 py-2">Alto Lima</span>
+                <span class="badge zona-badge px-3 py-2">Senkata</span>
+                <span class="badge zona-badge px-3 py-2">Plaza Libertad</span>
+              </div>
+              <p class="mt-3 ubicacion-muted small"><i class="bi bi-info-circle me-1"></i>Delivery gratis en compras sobre Bs. 180. Consultar por otras zonas.</p>
+              <a href="https://wa.me/59175884984?text=Hola%20quiero%20consultar%20por%20delivery" target="_blank" class="btn btn-mint rounded-pill w-100 mt-3"><i class="bi bi-whatsapp me-2"></i>Consultar delivery</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INSTAGRAM ==================== -->
+    <section class="py-5">
+      <div class="container py-3">
+        <div class="text-center mb-5">
+          <span class="badge bg-mint-soft text-dark mb-2 px-4 py-2 rounded-pill">📸 Instagram</span>
+          <h2 class="display-5 fw-semibold section-title">Síguenos en @pastelesmenta</h2>
+          <p class="section-text fs-5">Comparte tus momentos dulces con nosotros</p>
+        </div>
+        <div class="row g-2 instagram-grid">
+          <div class="col-6 col-md-3"><img src="https://images.pexels.com/photos/1854652/pexels-photo-1854652.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" class="img-fluid rounded-3" alt="IG 1"></div>
+          <div class="col-6 col-md-3"><img src="https://images.pexels.com/photos/4099127/pexels-photo-4099127.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" class="img-fluid rounded-3" alt="IG 2"></div>
+          <div class="col-6 col-md-3"><img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" class="img-fluid rounded-3" alt="IG 3"></div>
+          <div class="col-6 col-md-3"><img src="https://images.pexels.com/photos/353347/pexels-photo-353347.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" class="img-fluid rounded-3" alt="IG 4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section id="contacto" class="py-5 bg-light-mint">
+      <div class="container py-3 text-center">
+        <span class="badge bg-mint-soft text-dark mb-3 px-4 py-2 rounded-pill">📞 Hablemos</span>
+        <h2 class="display-5 fw-semibold mb-3 section-title">Contáctanos</h2>
+        <p class="section-text fs-5 mb-5">Escríbenos por tu canal favorito, te responderemos al instante</p>
+        <div class="row justify-content-center g-4">
+          <div class="col-md-4 col-lg-3"><a href="https://wa.me/59175884984" target="_blank" class="contact-link-card text-decoration-none"><div class="card border-0 shadow-sm h-100 py-4 contact-card"><div class="card-body"><i class="bi bi-whatsapp display-3 text-success"></i><h5 class="mt-3 fw-bold contact-card-title">WhatsApp</h5><p class="contact-card-text">+591 75884984</p><span class="btn btn-outline-success rounded-pill px-4">Chatear ahora</span></div></div></a></div>
+          <div class="col-md-4 col-lg-3"><a href="https://t.me/PastelesMenta" target="_blank" class="contact-link-card text-decoration-none"><div class="card border-0 shadow-sm h-100 py-4 contact-card"><div class="card-body"><i class="bi bi-telegram display-3 text-info"></i><h5 class="mt-3 fw-bold contact-card-title">Telegram</h5><p class="contact-card-text">@PastelesMenta</p><span class="btn btn-outline-info rounded-pill px-4">Únete al canal</span></div></div></a></div>
+          <div class="col-md-4 col-lg-3"><a href="https://facebook.com/pastelesmenta" target="_blank" class="contact-link-card text-decoration-none"><div class="card border-0 shadow-sm h-100 py-4 contact-card"><div class="card-body"><i class="bi bi-facebook display-3 text-primary"></i><h5 class="mt-3 fw-bold contact-card-title">Facebook</h5><p class="contact-card-text">/pastelesmenta</p><span class="btn btn-outline-primary rounded-pill px-4">Síguenos</span></div></div></a></div>
+        </div>
+        <div class="mt-5">
+          <p class="fs-4 fw-light contact-phone">📱 Teléfono: <span class="fw-bold text-mint">+591 75884984</span></p>
+          <p class="contact-address"><i class="bi bi-geo-alt-fill me-1"></i> Zona 16 de Julio · Teleférico Línea Azul · El Alto</p>
+          <div class="mt-3"><span class="badge bg-success me-2">Abierto ahora</span><span class="contact-schedule">Cerramos a las 20:00</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer bg-mint-dark text-dark py-5 border-top border-soft">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 text-center text-md-start mb-4 mb-md-0">
+          <h5 class="fw-bold mb-3 footer-heading"><i class="bi bi-cake2 me-2"></i>Pasteles Menta</h5>
+          <p class="footer-text">Endulzando El Alto desde 2018</p>
+          <p class="footer-text">📍 Zona 16 de Julio</p>
+          <p class="footer-text">🚡 Teleférico Línea Azul - Estación Plaza Libertad</p>
+          <div class="mt-3"><a href="#" class="social-icon me-3 fs-5"><i class="bi bi-instagram"></i></a><a href="#" class="social-icon me-3 fs-5"><i class="bi bi-facebook"></i></a><a href="#" class="social-icon me-3 fs-5"><i class="bi bi-tiktok"></i></a><a href="#" class="social-icon fs-5"><i class="bi bi-pinterest"></i></a></div>
+        </div>
+        <div class="col-md-4 text-center mb-4 mb-md-0">
+          <h6 class="fw-bold mb-3 footer-heading">Enlaces rápidos</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#productos" class="footer-link text-decoration-none">Productos</a></li>
+            <li class="mb-2"><a href="#personalizar" class="footer-link text-decoration-none">Personalizar</a></li>
+            <li class="mb-2"><a href="#promociones" class="footer-link text-decoration-none">Promociones</a></li>
+            <li class="mb-2"><a href="#ubicacion" class="footer-link text-decoration-none">Ubicación</a></li>
+            <li class="mb-2"><a href="#contacto" class="footer-link text-decoration-none">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 text-center text-md-end">
+          <h6 class="fw-bold mb-3 footer-heading">Horario</h6>
+          <p class="footer-text mb-1">Lunes a Viernes: 9:00 - 20:00</p>
+          <p class="footer-text mb-1">Sábados: 10:00 - 18:00</p>
+          <p class="footer-text mb-3">Domingos: Cerrado</p>
+          <p class="footer-text mb-1">📱 +591 75884984</p>
+          <small class="footer-copyright">&copy; 2026 Pasteles Menta<br>Desarrollado por Andrés Poma Paco</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/59175884984" target="_blank" class="floating-whatsapp"><i class="bi bi-whatsapp"></i></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function toggleCatalogo() {
+      const catalogo = document.getElementById('catalogoCompleto');
+      const btnText = document.getElementById('btnCatalogoText');
+      const btnIcon = document.getElementById('btnCatalogoIcon');
+      if (catalogo.style.display === 'none') {
+        catalogo.style.display = 'flex';
+        btnText.textContent = 'Ver menos';
+        btnIcon.className = 'bi bi-arrow-up ms-2';
+        catalogo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        catalogo.style.display = 'none';
+        btnText.textContent = 'Ver catálogo completo';
+        btnIcon.className = 'bi bi-arrow-down ms-2';
+        document.getElementById('productosDestacados').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+</body>
+</html>

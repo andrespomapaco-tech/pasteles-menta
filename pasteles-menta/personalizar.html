@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personaliza tu Pastel · Pasteles Menta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/personalizar.css">
+</head>
+<body>
+
+  <!-- Navbar igual que index.html -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+        <img src="assets/img/logo.png" alt="Logo" width="60" height="60" class="me-2 logo-img" onerror="this.style.display='none'">
+        <span>Pasteles Menta</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#productos">Productos</a></li>
+          <li class="nav-item"><a class="nav-link active" href="personalizar.html">Personalizar</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contacto">Contacto</a></li>
+          <li class="nav-item ms-lg-3">
+            <button id="themeToggle" class="btn btn-outline-secondary rounded-pill px-3 py-1 border-0 shadow-sm theme-toggle-btn">
+              <i class="bi bi-moon-stars"></i>
+              <span class="d-md-inline d-none ms-1">Tema</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="pt-5 mt-4">
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="badge bg-mint-soft text-dark mb-2 px-4 py-2 rounded-pill">🎨 Crea tu obra maestra</span>
+          <h2 class="display-5 fw-semibold section-title">Personaliza tu Pastel</h2>
+          <p class="section-text fs-5">Elige cada detalle y haremos realidad tu pastel soñado</p>
+        </div>
+
+        <div class="row g-5">
+          <!-- Panel de personalización -->
+          <div class="col-lg-7">
+            <div class="card border-0 shadow-sm p-4">
+              <h4 class="fw-bold mb-4">
+                <i class="bi bi-palette2 me-2 text-mint"></i>Configura tu pastel
+              </h4>
+
+              <!-- Paso 1: Tamaño -->
+              <div class="mb-4">
+                <h5 class="fw-bold mb-3">1. Tamaño del pastel</h5>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <div class="size-option card p-3 text-center cursor-pointer" data-size="pequeño" data-price="0">
+                      <i class="bi bi-circle fs-3 mb-2"></i>
+                      <h6 class="fw-bold">Pequeño</h6>
+                      <p class="mb-0 text-muted">6-8 personas</p>
+                      <span class="badge bg-mint-soft text-dark mt-2">Base</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="size-option card p-3 text-center cursor-pointer" data-size="mediano" data-price="5000">
+                      <i class="bi bi-circle-half fs-3 mb-2"></i>
+                      <h6 class="fw-bold">Mediano</h6>
+                      <p class="mb-0 text-muted">10-12 personas</p>
+                      <span class="badge bg-mint-soft text-dark mt-2">+$5.000</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="size-option card p-3 text-center cursor-pointer" data-size="grande" data-price="10000">
+                      <i class="bi bi-circle-fill fs-3 mb-2"></i>
+                      <h6 class="fw-bold">Grande</h6>
+                      <p class="mb-0 text-muted">15-20 personas</p>
+                      <span class="badge bg-mint-soft text-dark mt-2">+$10.000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paso 2: Sabor -->
+              <div class="mb-4">
+                <h5 class="fw-bold mb-3">2. Sabor del bizcocho</h5>
+                <div class="row g-3">
+                  <div class="col-6 col-md-3">
+                    <div class="flavor-option card p-3 text-center cursor-pointer" data-flavor="vainilla" data-price="0">
+                      <i class="bi bi-flower1 fs-3 mb-2"></i>
+                      <h6 class="fw-bold">Vainilla</h6>
+                      <span class="badge bg-mint-soft text-dark">Base</span>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="flavor-option card p-3 text-center cursor-pointer" data-flavor="chocolate" data-price="3000">
+                      <i class="bi bi-circle-fill text-dark fs-3 mb-2"></i>
+                      <h6 class="fw-bold">Chocolate</h6>
+                      <span class="badge bg-mint-soft text-dark">+$3.000</span>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="flavor-option card p-3 text-center cursor-pointer" data-flavor="menta" data-price="4000">
+                      <i class="bi bi-tree-fill fs-3 mb-2 text-success"></i>
+                      <h6 class="fw-bold">Menta</h6>
+                      <span class="badge bg-mint-soft text-dark">+$4.000</span>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="flavor-option card p-3 text-center cursor-pointer" data-flavor="redvelvet" data-price="5000">
+                      <i class="bi bi-heart-fill fs-3 mb-2 text-danger"></i>
+                      <h6 class="fw-bold">Red Velvet</h6>
+                      <span class="badge bg-mint-soft text-dark">+$5.000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paso 3: Cobertura -->
+              <div class="mb-4">
+                <h5 class="fw-bold mb-3">3. Cobertura</h5>
+                <div class="row g-3">
+                  <div class="col-6 col-md-3">
+                    <div class="topping-option card p-3 text-center cursor-pointer" data-topping="chantilly" data-price="0">
+                      <i class="bi bi-droplet fs-3 mb-2"></i>
+                      <h6 class="fw-bold">Chantilly</h6>
+                      <span class="badge bg-mint-soft text-dark">Base</span>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="topping-option card p-3 text-center cursor-pointer" data-topping="fondant" data-price="8000">
+                      <i class="bi bi-puzzle fs-3 mb-2"></i>
+                      <h6 class="fw-bold">Fondant</h6>
+                      <span class="badge bg-mint-soft text-dark">+$8.000</span>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="topping-option card p-3 text-center cursor-pointer" data-topping="ganache" data-price="6000">
+                      <i class="bi bi-water fs-3 mb-2"></i>
+                      <h6 class="fw-bold">Ganache</h6>
+                      <span class="badge bg-mint-soft text-dark">+$6.000</span>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="topping-option card p-3 text-center cursor-pointer" data-topping="frutas" data-price="5000">
+                      <i class="bi bi-basket fs-3 mb-2"></i>
+                      <h6 class="fw-bold">Frutas</h6>
+                      <span class="badge bg-mint-soft text-dark">+$5.000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paso 4: Mensaje -->
+              <div class="mb-4">
+                <h5 class="fw-bold mb-3">4. Mensaje personalizado</h5>
+                <input type="text" id="mensajePastel" class="form-control" placeholder="Ej: ¡Feliz Cumpleaños María!" maxlength="30">
+                <small class="text-muted">30 caracteres máximo · <span id="charCount">0</span>/30</small>
+              </div>
+
+              <!-- Paso 5: Extras -->
+              <div class="mb-4">
+                <h5 class="fw-bold mb-3">5. Extras</h5>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="velitas" data-price="2000">
+                  <label class="form-check-label" for="velitas">Velitas mágicas (+$2.000)</label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="tarjeta" data-price="1500">
+                  <label class="form-check-label" for="tarjeta">Tarjeta de felicitación (+$1.500)</label>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="globo" data-price="3000">
+                  <label class="form-check-label" for="globo">Globo decorativo (+$3.000)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen del pedido -->
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 100px;">
+              <h4 class="fw-bold mb-4">
+                <i class="bi bi-receipt me-2 text-mint"></i>Resumen del pedido
+              </h4>
+
+              <div id="resumenPedido">
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Pastel base</span>
+                  <span>$16.990</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2" id="resumenTamano" style="display:none !important;">
+                  <span>Tamaño: <span id="txtTamano">-</span></span>
+                  <span id="precioTamano">$0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2" id="resumenSabor" style="display:none !important;">
+                  <span>Sabor: <span id="txtSabor">-</span></span>
+                  <span id="precioSabor">$0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2" id="resumenTopping" style="display:none !important;">
+                  <span>Cobertura: <span id="txtTopping">-</span></span>
+                  <span id="precioTopping">$0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2" id="resumenMensaje" style="display:none !important;">
+                  <span>Mensaje: "<span id="txtMensaje">-</span>"</span>
+                  <span>Gratis</span>
+                </div>
+                <div id="extrasResumen"></div>
+                <hr>
+                <div class="d-flex justify-content-between fw-bold fs-5">
+                  <span>Total</span>
+                  <span id="precioTotal" class="text-mint">$16.990</span>
+                </div>
+              </div>
+
+              <button id="btnPedirPersonalizado" class="btn btn-mint w-100 mt-4 rounded-pill py-3 fw-bold">
+                <i class="bi bi-whatsapp me-2"></i>Pedir por WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/personalizar.js"></script>
+</body>
+</html>

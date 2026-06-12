@@ -1,0 +1,58 @@
+/* ===== css/personalizar.css ===== */
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.size-option,
+.flavor-option,
+.topping-option {
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.size-option:hover,
+.flavor-option:hover,
+.topping-option:hover {
+  border-color: var(--mint-medium);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.size-option.selected,
+.flavor-option.selected,
+.topping-option.selected {
+  border-color: var(--mint-medium) !important;
+  background-color: var(--mint-soft) !important;
+  box-shadow: var(--shadow-hover);
+}
+
+.size-option.selected .badge,
+.flavor-option.selected .badge,
+.topping-option.selected .badge {
+  background-color: var(--mint-medium) !important;
+  color: white !important;
+}
+
+.sticky-top {
+  z-index: 100;
+}
+
+/* Animación de selección */
+@keyframes selectPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+.selected {
+  animation: selectPop 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sticky-top {
+    position: relative !important;
+    top: 0 !important;
+  }
+}
