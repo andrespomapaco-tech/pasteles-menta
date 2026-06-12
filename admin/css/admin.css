@@ -1,0 +1,36 @@
+/* ===== css/admin.css ===== */
+
+.min-vh-100 {
+    min-height: 100vh;
+}
+
+.sidebar {
+    min-height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
+}
+
+.sidebar-link {
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background-color: var(--mint-soft);
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.table img {
+    object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        min-height: auto;
+        position: relative;
+        top: 0;
+    }
+}

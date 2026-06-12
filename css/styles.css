@@ -1,0 +1,909 @@
+/* ===== css/styles.css ===== */
+/* Paleta verde pastel + contraste mejorado en modo oscuro */
+
+:root {
+    --mint-soft: #d7f0db;
+    --mint-light: #b2dfc5;
+    --mint-medium: #5d9b7a;
+    --mint-dark: #2f6d4f;
+    --mint-dark-bg: #eaf5ed;
+    --cream-light: #fef9f2;
+    --cream-dark: #efe2d0;
+    --text-dark: #1e3d2f;
+    --text-light: #2c4a3a;
+    --text-very-light: #4a6657;
+    --text-white: #ffffff;
+    --shadow-soft: 0 10px 25px -5px rgba(0, 40, 20, 0.05), 0 8px 10px -6px rgba(0, 30, 10, 0.02);
+    --shadow-hover: 0 20px 30px -10px rgba(80, 140, 110, 0.2);
+    --bg-body: #fafdf9;
+    --card-bg: #ffffff;
+    --border-light: #cde0d4;
+    --muted-text: #4a6657;
+    --gradient-mint: linear-gradient(135deg, #b2dfc5 0%, #7ec09a 100%);
+    --gradient-hero: linear-gradient(135deg, rgba(190, 225, 200, 0.8) 0%, rgba(230, 245, 230, 0.65) 100%);
+    --navbar-bg: rgba(250, 255, 248, 0.95);
+    --hero-text-color: #1e3d2f;
+    --badge-bg: #d7f0db;
+    --badge-text: #1b3b2a;
+}
+
+/* modo oscuro - textos más brillantes y visibles */
+body.dark-mode {
+    --mint-soft: #2a4638;
+    --mint-light: #3e7057;
+    --mint-medium: #7ec09a;
+    --mint-dark: #5d9b7a;
+    --mint-dark-bg: #1b2d24;
+    --cream-light: #2a3c32;
+    --cream-dark: #1d2f25;
+    --text-dark: #f0f7f2;
+    --text-light: #e0ece4;
+    --text-very-light: #c2d9cc;
+    --text-white: #ffffff;
+    --shadow-soft: 0 10px 20px rgba(0,0,0,0.4);
+    --shadow-hover: 0 20px 25px rgba(0,0,0,0.5);
+    --bg-body: #132118;
+    --card-bg: #1f3329;
+    --border-light: #3d6250;
+    --muted-text: #c2d9cc;
+    --gradient-mint: linear-gradient(135deg, #3e7057 0%, #2a4638 100%);
+    --gradient-hero: linear-gradient(135deg, rgba(30, 60, 45, 0.85) 0%, rgba(15, 40, 25, 0.8) 100%);
+    --navbar-bg: rgba(20, 40, 30, 0.95);
+    --hero-text-color: #ffffff;
+    --badge-bg: #3e7057;
+    --badge-text: #ffffff;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-dark);
+    padding-top: 76px;
+    background-color: var(--bg-body);
+    transition: background-color 0.3s, color 0.2s;
+}
+
+/* ---------- Títulos y textos generales ---------- */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+}
+
+p {
+    color: var(--text-light);
+}
+
+.section-title {
+    color: var(--text-dark) !important;
+    font-weight: 700;
+}
+
+.section-text {
+    color: var(--text-very-light) !important;
+    font-weight: 500;
+}
+
+/* ---------- utilidades de color ---------- */
+.bg-soft-mint { background-color: var(--mint-soft); }
+.bg-mint-soft { background-color: var(--mint-soft); }
+.bg-light-mint { background-color: var(--mint-dark-bg); }
+.bg-mint-dark { background-color: var(--cream-dark); }
+.bg-dark-mint { background-color: var(--mint-light); }
+.text-mint { color: var(--mint-medium) !important; }
+
+.btn-mint {
+    background: var(--gradient-mint);
+    color: #0e2b1d;
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-mint::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: 0.5s;
+}
+
+.btn-mint:hover::before {
+    left: 100%;
+}
+
+body.dark-mode .btn-mint {
+    background: var(--gradient-mint);
+    color: #ffffff;
+}
+
+.btn-mint:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-outline-mint {
+    border: 2px solid var(--mint-medium);
+    color: var(--mint-medium);
+    background: transparent;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-mint:hover {
+    background: var(--mint-medium);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ---------- texto secundario mejorado ---------- */
+.text-secondary {
+    color: var(--text-very-light) !important;
+}
+
+body.dark-mode .text-secondary {
+    color: #d0e4d8 !important;
+}
+
+body.dark-mode .text-muted {
+    color: #c2d9cc !important;
+}
+
+/* ---------- navbar ---------- */
+.navbar {
+    background-color: var(--navbar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.navbar-brand {
+    color: var(--text-dark) !important;
+    font-size: 1.8rem;
+    font-weight: 700;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.logo-img {
+    object-fit: contain;
+    border-radius: 12px;
+    width: 60px;
+    height: 60px;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-light) !important;
+    font-weight: 600;
+    border-radius: 40px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--mint-medium);
+    transition: width 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    width: 70%;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    background-color: var(--mint-soft);
+    color: var(--text-dark) !important;
+}
+
+body.dark-mode .navbar-nav .nav-link {
+    color: #e0ece4 !important;
+}
+
+body.dark-mode .navbar-nav .nav-link:hover,
+body.dark-mode .navbar-nav .nav-link.active {
+    background-color: var(--mint-light);
+    color: #ffffff !important;
+}
+
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid var(--border-light) !important;
+    color: var(--text-dark) !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--mint-soft);
+    transform: rotate(15deg);
+}
+
+/* ---------- HERO ---------- */
+.hero-section {
+    min-height: 85vh;
+    background: url('https://images.pexels.com/photos/1854652/pexels-photo-1854652.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop') center/cover no-repeat;
+    position: relative;
+    margin-top: -76px;
+    padding-top: 76px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-hero);
+    z-index: 1;
+}
+
+.hero-section .container {
+    z-index: 2;
+}
+
+.hero-section h1 {
+    color: var(--hero-text-color);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero-section p {
+    color: var(--hero-text-color);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.hero-stat {
+    color: var(--hero-text-color) !important;
+}
+
+.hero-stat-text {
+    color: var(--hero-text-color) !important;
+    opacity: 0.9;
+}
+
+.hero-cake-img {
+    max-height: 400px;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: var(--shadow-soft);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ---------- Características ---------- */
+.feature-title {
+    color: var(--text-dark) !important;
+    font-weight: 700;
+}
+
+.feature-text {
+    color: var(--text-very-light) !important;
+    font-weight: 500;
+}
+
+/* ---------- cards de productos ---------- */
+.product-card {
+    background: var(--card-bg);
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.product-card .card-img-top {
+    height: 220px;
+    object-fit: cover;
+    background-color: #d4eadc;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.product-title {
+    color: var(--text-dark) !important;
+    font-weight: 700;
+}
+
+.product-description {
+    color: var(--text-very-light) !important;
+    font-weight: 500;
+}
+
+.product-card .badge {
+    font-weight: 600;
+    color: var(--badge-text) !important;
+    background-color: var(--badge-bg) !important;
+}
+
+body.dark-mode .product-card .badge {
+    background-color: var(--badge-bg) !important;
+    color: var(--badge-text) !important;
+}
+
+/* ---------- Promociones ---------- */
+.promo-title {
+    color: var(--text-dark) !important;
+}
+
+.promo-text {
+    color: var(--text-light) !important;
+}
+
+.delivery-title {
+    color: var(--text-dark) !important;
+}
+
+.delivery-text {
+    color: var(--text-very-light) !important;
+}
+
+/* ---------- testimonial cards ---------- */
+.testimonial-card {
+    background: var(--card-bg);
+    border-radius: 28px;
+    transition: all 0.3s ease;
+    min-height: 100%;
+}
+
+.testimonial-card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+}
+
+.testimonial-card img {
+    border: 3px solid var(--mint-light);
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.testimonial-text {
+    color: var(--text-very-light) !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+}
+
+.testimonial-name {
+    color: var(--text-dark) !important;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.testimonial-role {
+    color: var(--text-very-light) !important;
+    font-size: 0.85rem;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Asegurar misma altura en testimonios */
+#testimonios .row {
+align-items: stretch;
+}
+
+#testimonios .col-md-4 {
+display: flex;
+}
+
+#testimonios .col-md-4 .card {
+width: 100%;
+}
+
+/* ---------- Quiénes somos ---------- */
+.about-text {
+    color: var(--text-very-light) !important;
+}
+
+.about-highlight {
+    color: var(--text-dark) !important;
+}
+
+.award-title {
+    color: var(--text-dark) !important;
+}
+
+.award-text {
+    color: var(--text-very-light) !important;
+}
+
+/* ---------- contacto cards ---------- */
+.contact-card {
+    border-radius: 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-light) !important;
+    transition: all 0.3s ease;
+}
+
+.contact-card-title {
+    color: var(--text-dark) !important;
+    font-weight: 700;
+}
+
+.contact-card-text {
+    color: var(--text-very-light) !important;
+    font-weight: 500;
+}
+
+.contact-card:hover {
+    background: var(--mint-soft);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-5px);
+}
+
+.contact-link-card {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-phone {
+    color: var(--text-dark) !important;
+}
+
+.contact-address {
+    color: var(--text-very-light) !important;
+}
+
+.contact-schedule {
+    color: var(--text-very-light) !important;
+}
+
+/* ---------- footer ---------- */
+.footer {
+    background-color: var(--cream-dark);
+}
+
+body.dark-mode .footer {
+    background-color: #17281f;
+}
+
+.footer-heading {
+    color: var(--text-dark) !important;
+    font-weight: 700;
+}
+
+.footer-text {
+    color: var(--text-very-light) !important;
+}
+
+.footer-link {
+    color: var(--text-very-light) !important;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: var(--mint-medium) !important;
+}
+
+.footer-copyright {
+    color: var(--text-very-light) !important;
+}
+
+.social-icon {
+    color: var(--text-dark) !important;
+    transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--mint-medium) !important;
+}
+
+/* ---------- botón flotante ---------- */
+.floating-whatsapp {
+    position: fixed;
+    bottom: 30px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+    text-decoration: none;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.floating-whatsapp:hover {
+    transform: scale(1.12) rotate(10deg);
+    background-color: #20b859;
+    color: white;
+}
+
+/* ---------- back to top button ---------- */
+.back-to-top {
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+}
+
+/* ---------- animaciones fade ---------- */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Instagram grid ---------- */
+.instagram-grid img {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.instagram-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ---------- Badges mejorados ---------- */
+.badge {
+    transition: all 0.3s ease;
+}
+
+.badge:hover {
+    transform: translateY(-2px);
+}
+
+/* ---------- Efectos de hover generales ---------- */
+a {
+    transition: all 0.3s ease;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-body);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--mint-medium);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--mint-light);
+}
+
+/* ---------- Mejoras de visibilidad para badges ---------- */
+.bg-soft-mint.text-dark {
+    color: #1b3b2a !important;
+    background-color: #d7f0db !important;
+}
+
+body.dark-mode .bg-soft-mint.text-dark {
+    color: #ffffff !important;
+    background-color: #3e7057 !important;
+}
+
+body.dark-mode .bg-mint-soft.text-dark {
+    color: #ffffff !important;
+    background-color: #3e7057 !important;
+}
+
+body.dark-mode .badge.bg-soft-mint {
+    color: #ffffff !important;
+    background-color: #3e7057 !important;
+}
+
+/* ---------- Botones outline en modo oscuro ---------- */
+body.dark-mode .btn-outline-success {
+    color: #28a745;
+    border-color: #28a745;
+}
+
+body.dark-mode .btn-outline-success:hover {
+    color: #ffffff;
+    background-color: #28a745;
+}
+
+body.dark-mode .btn-outline-info {
+    color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+body.dark-mode .btn-outline-info:hover {
+    color: #ffffff;
+    background-color: #17a2b8;
+}
+
+body.dark-mode .btn-outline-primary {
+    color: #007bff;
+    border-color: #007bff;
+}
+
+body.dark-mode .btn-outline-primary:hover {
+    color: #ffffff;
+    background-color: #007bff;
+}
+
+/* ============ LIGHTBOX ============ */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    cursor: pointer;
+}
+
+.lightbox-overlay.active {
+    display: flex;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 10000;
+    transition: 0.3s;
+}
+
+.lightbox-close:hover {
+    color: #ff4444;
+    transform: scale(1.2);
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 50px;
+    cursor: pointer;
+    z-index: 10000;
+    transition: 0.3s;
+    background: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: rgba(255,255,255,0.3);
+    color: white;
+}
+
+.lightbox-prev {
+    left: -80px;
+}
+
+.lightbox-next {
+    right: -80px;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 16px;
+}
+
+.product-card .card-img-top,
+.instagram-grid img,
+.hero-cake-img {
+    cursor: pointer;
+}
+
+/* ============ PROMOCIONES - MODO OSCURO ============ */
+.promo-card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-light);
+}
+
+body.dark-mode .promo-card {
+    background-color: #1a2d22 !important;
+    border-color: #3d6250;
+}
+
+.promo-badge {
+    background-color: var(--mint-light) !important;
+    color: #0e2b1d !important;
+    font-weight: 600;
+}
+
+body.dark-mode .promo-badge {
+    background-color: #3e7057 !important;
+    color: #e0ece4 !important;
+}
+
+/* ============ UBICACIÓN - MODO OSCURO ============ */
+.ubicacion-card {
+    background-color: var(--card-bg) !important;
+}
+
+body.dark-mode .ubicacion-card {
+    background-color: #1f3329 !important;
+}
+
+.ubicacion-heading {
+    color: var(--text-dark) !important;
+}
+
+.ubicacion-text {
+    color: var(--text-dark) !important;
+}
+
+.ubicacion-muted {
+    color: var(--text-very-light) !important;
+}
+
+body.dark-mode .ubicacion-muted {
+    color: #b0c9b8 !important;
+}
+
+/* Tabla de horarios */
+.ubicacion-table,
+.ubicacion-table td,
+.ubicacion-table tr {
+    color: var(--text-dark) !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
+body.dark-mode .ubicacion-table,
+body.dark-mode .ubicacion-table td,
+body.dark-mode .ubicacion-table tr {
+    color: #e0ece4 !important;
+    background-color: transparent !important;
+}
+
+body.dark-mode .ubicacion-table .text-muted,
+body.dark-mode .ubicacion-table td.text-muted {
+    color: #b0c9b8 !important;
+}
+
+/* Badges de zonas */
+.zona-badge {
+    background-color: var(--badge-bg) !important;
+    color: var(--badge-text) !important;
+    font-weight: 500;
+}
+
+body.dark-mode .zona-badge {
+    background-color: #3e7057 !important;
+    color: #e0ece4 !important;
+}
+
+/* Líneas divisorias */
+.ubicacion-card hr {
+    border-color: var(--border-light) !important;
+    opacity: 0.5;
+}
+
+body.dark-mode .ubicacion-card hr {
+    border-color: #3d6250 !important;
+}
+
+/* Banner delivery */
+body.dark-mode .bg-soft-mint {
+    background-color: #1a2d22 !important;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    .hero-section {
+        min-height: 70vh;
+    }
+
+    .logo-img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .floating-whatsapp {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+        bottom: 20px;
+        right: 15px;
+    }
+
+    .back-to-top {
+        display: none !important;
+    }
+
+    .lightbox-prev {
+        left: 10px;
+    }
+
+    .lightbox-next {
+        right: 10px;
+    }
+
+    .lightbox-close {
+        top: -40px;
+        right: 10px;
+    }
+
+    .testimonial-card {
+        margin-bottom: 1rem;
+    }
+}

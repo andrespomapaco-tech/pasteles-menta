@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login · Pasteles Menta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: #eaf5ed;
+    }
+    .login-card {
+      max-width: 400px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="card border-0 shadow-lg rounded-4 login-card">
+          <div class="card-body p-5 text-center">
+            <i class="bi bi-shield-lock fs-1 text-mint mb-3"></i>
+            <h3 class="fw-bold mb-2">Panel Admin</h3>
+            <p class="text-muted mb-4">Pasteles Menta</p>
+
+            <form id="loginForm">
+              <div class="mb-3 text-start">
+                <label class="form-label fw-semibold">Usuario</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <input type="text" id="username" class="form-control" placeholder="admin" required autocomplete="off">
+                </div>
+              </div>
+              <div class="mb-4 text-start">
+                <label class="form-label fw-semibold">Contraseña</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-key"></i></span>
+                  <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-mint w-100 rounded-pill py-2 fw-bold">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar
+              </button>
+            </form>
+
+            <div id="loginError" class="alert alert-danger mt-3 d-none">
+              <i class="bi bi-exclamation-triangle me-2"></i>Usuario o contraseña incorrectos
+            </div>
+
+            <p class="mt-4 mb-0">
+              <a href="../index.html" class="text-muted text-decoration-none">
+                <i class="bi bi-arrow-left me-1"></i>Volver a la tienda
+              </a>
+            </p>
+
+            <p class="mt-2 mb-0">
+              <small class="text-muted">Default: admin / admin123</small>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Login simple
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      // Credenciales (puedes cambiarlas aquí)
+      const ADMIN_USER = 'admin';
+      const ADMIN_PASS = 'admin123';
+
+      if (username === ADMIN_USER && password === ADMIN_PASS) {
+        // Guardar sesión
+        localStorage.setItem('adminLogged', 'true');
+        localStorage.setItem('adminUser', username);
+        localStorage.setItem('adminLoginTime', new Date().toISOString());
+
+        // Redirigir al dashboard
+        window.location.href = 'dashboard.html';
+      } else {
+        // Mostrar error
+        const errorDiv = document.getElementById('loginError');
+        errorDiv.classList.remove('d-none');
+
+        // Ocultar error después de 3 segundos
+        setTimeout(() => {
+          errorDiv.classList.add('d-none');
+        }, 3000);
+
+        // Limpiar campos
+        document.getElementById('password').value = '';
+        document.getElementById('password').focus();
+      }
+    });
+
+    // Permitir Enter para enviar
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+      }
+    });
+  </script>
+</body>
+</html>

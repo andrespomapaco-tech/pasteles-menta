@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pastel 3D · Pasteles Menta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Partículas decorativas */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #90ee90;
+      border-radius: 50%;
+      animation: fall linear infinite;
+      opacity: 0.6;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .header {
+      text-align: center;
+      padding: 15px 20px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      width: 100%;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 10;
+    }
+    .header h3 {
+      margin: 0;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+    .header small {
+      color: #90ee90;
+      font-weight: 500;
+    }
+
+    #viewer {
+      width: 100%;
+      max-width: 650px;
+      height: 520px;
+      margin: 15px auto;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 70%);
+      border-radius: 24px;
+      cursor: grab;
+      position: relative;
+      z-index: 5;
+    }
+    #viewer:active { cursor: grabbing; }
+
+    .controls {
+      text-align: center;
+      padding: 8px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-3d {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    .btn-3d:hover {
+      background: rgba(93,155,122,0.4);
+      border-color: #7ec09a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(126,192,154,0.3);
+    }
+    .btn-3d.active {
+      background: #5d9b7a;
+      border-color: #7ec09a;
+    }
+
+    .info {
+      text-align: center;
+      padding: 15px 20px 30px;
+      color: #fff;
+      z-index: 10;
+    }
+    .info h2 {
+      color: #fff;
+      margin-bottom: 4px;
+      font-weight: 700;
+      font-size: 1.8rem;
+    }
+    .info .desc {
+      color: #b0c9b8;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #7ec09a;
+      margin: 5px 0;
+      text-shadow: 0 0 20px rgba(126,192,154,0.4);
+    }
+    .rotate-hint {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      animation: pulse-text 2s infinite;
+    }
+    @keyframes pulse-text {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .btn-whatsapp {
+      display: inline-block;
+      text-decoration: none;
+      background: #25d366;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 700;
+      margin-top: 12px;
+      transition: all 0.3s;
+      box-shadow: 0 5px 20px rgba(37,211,102,0.3);
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(37,211,102,0.5);
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      #viewer { height: 380px; }
+      .info h2 { font-size: 1.4rem; }
+      .price { font-size: 1.6rem; }
+      .btn-3d { padding: 8px 15px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Partículas de fondo -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <h3>🍰 Pasteles Menta</h3>
+    <small>Vista 3D Interactiva</small>
+  </div>
+
+  <!-- Visor 3D -->
+  <div id="viewer"></div>
+
+  <!-- Controles -->
+  <div class="controls">
+    <button class="btn-3d" onclick="resetView()" title="Vista inicial">
+      <i class="bi bi-house"></i> Inicio
+    </button>
+    <button class="btn-3d" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Auto-girar">
+      <i class="bi bi-arrow-repeat"></i> Auto-girar
+    </button>
+    <button class="btn-3d" onclick="topView()" title="Vista superior">
+      <i class="bi bi-eye"></i> Superior
+    </button>
+    <button class="btn-3d" onclick="frontView()" title="Vista frontal">
+      <i class="bi bi-box"></i> Frontal
+    </button>
+    <button class="btn-3d" onclick="closeUp()" title="Acercar">
+      <i class="bi bi-zoom-in"></i> Detalle
+    </button>
+  </div>
+
+  <!-- Info -->
+  <div class="info">
+    <h2 id="pastelNombre">Torta Menta</h2>
+    <p class="desc">Bizcocho de menta fresca · Relleno de ganache de chocolate blanco</p>
+    <p class="price" id="pastelPrecio">Bs. 120</p>
+    <p class="rotate-hint">🖱️ Arrastra para girar &nbsp;|&nbsp; 📱 Desliza &nbsp;|&nbsp; 🔍 Scroll para zoom</p>
+    <a href="https://wa.me/59175884984?text=Hola%20vi%20el%20pastel%20en%203D%20y%20quiero%20pedirlo"
+       target="_blank" class="btn-whatsapp">
+      <i class="bi bi-whatsapp me-2"></i> Pedir por WhatsApp
+    </a>
+  </div>
+
+  <!-- Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // ============ PARTÍCULAS DE FONDO ============
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      particle.style.width = (Math.random() * 5 + 2) + 'px';
+      particle.style.height = particle.style.width;
+      const colors = ['#90ee90', '#7ec09a', '#ffd700', '#ff69b4', '#87ceeb', '#fff'];
+      particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+      particlesContainer.appendChild(particle);
+    }
+
+    // ============ CONFIGURACIÓN DE PASTELES ============
+    const urlParams = new URLSearchParams(window.location.search);
+    const pastelId = urlParams.get('pastel') || 'menta';
+
+    const pasteles = {
+      menta: {
+        nombre: 'Torta Menta',
+        precio: 'Bs. 120',
+        bizcocho: 0x8fbc8f,
+        cobertura: 0x98fb98,
+        relleno: 0xfff8dc,
+        decoracion: '#ffffff',
+        descripcion: 'Bizcocho de menta fresca · Relleno de ganache de chocolate blanco'
+      },
+      chocolate: {
+        nombre: 'Torta de Chocolate',
+        precio: 'Bs. 140',
+        bizcocho: 0x3b1f0b,
+        cobertura: 0x4a2500,
+        relleno: 0x5c3317,
+        decoracion: '#8b4513',
+        descripcion: 'Bizcocho de chocolate belga · Relleno de trufa cremosa'
+      },
+      redvelvet: {
+        nombre: 'Red Velvet',
+        precio: 'Bs. 130',
+        bizcocho: 0x8b0000,
+        cobertura: 0xffffff,
+        relleno: 0xffe4e1,
+        decoracion: '#ff0000',
+        descripcion: 'Clásico terciopelo rojo · Crema de queso y frutos rojos'
+      },
+      frutas: {
+        nombre: 'Tarta de Frutas',
+        precio: 'Bs. 95',
+        bizcocho: 0xf5deb3,
+        cobertura: 0xfffacd,
+        relleno: 0xfff8dc,
+        decoracion: '#ff6347',
+        descripcion: 'Masa quebrada · Crema pastelera y frutas frescas de temporada'
+      },
+      cheesecake: {
+        nombre: 'Cheesecake de Maracuyá',
+        precio: 'Bs. 100',
+        bizcocho: 0xfff5e6,
+        cobertura: 0xffd700,
+        relleno: 0xfffacd,
+        decoracion: '#ff8c00',
+        descripcion: 'Suave cheesecake · Coulis de maracuyá y base de galleta'
+      }
+    };
+
+    const config = pasteles[pastelId] || pasteles.menta;
+    document.getElementById('pastelNombre').textContent = config.nombre;
+    document.getElementById('pastelPrecio').textContent = config.precio;
+    document.querySelector('.desc').textContent = config.descripcion;
+
+    // ============ ESCENA ============
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1a1a2e);
+    scene.fog = new THREE.Fog(0x1a1a2e, 4, 12);
+
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(3.5, 2.8, 5.5);
+    camera.lookAt(0, 0.2, 0);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+
+    const viewer = document.getElementById('viewer');
+    viewer.appendChild(renderer.domElement);
+
+    // ============ CONTROLES ============
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 2.2;
+    controls.maxDistance = 9;
+    controls.maxPolarAngle = Math.PI / 1.4;
+    controls.target.set(0, 0.25, 0);
+    controls.update();
+
+    // ============ LUCES ============
+    // Luz ambiental suave
+    const ambientLight = new THREE.AmbientLight(0xfff5e6, 0.6);
+    scene.add(ambientLight);
+
+    // Luz principal (simula ventana)
+    const keyLight = new THREE.DirectionalLight(0xfffef5, 3.5);
+    keyLight.position.set(8, 12, 5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 50;
+    keyLight.shadow.camera.left = -5;
+    keyLight.shadow.camera.right = 5;
+    keyLight.shadow.camera.top = 5;
+    keyLight.shadow.camera.bottom = -5;
+    keyLight.shadow.bias = -0.0001;
+    keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+
+    // Luz de relleno cálida
+    const fillLight = new THREE.DirectionalLight(0xffe4c4, 1.2);
+    fillLight.position.set(-3, 3, -3);
+    scene.add(fillLight);
+
+    // Luz de borde (rim light)
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    rimLight.position.set(0, 2, -5);
+    scene.add(rimLight);
+
+    // Luz puntual sobre el pastel
+    const spotLight = new THREE.SpotLight(0xffffff, 20, 15, 0.4, 0.3);
+    spotLight.position.set(2, 6, 3);
+    spotLight.castShadow = true;
+    spotLight.shadow.mapSize.width = 1024;
+    spotLight.shadow.mapSize.height = 1024;
+    scene.add(spotLight);
+
+    // ============ PLATO ELEGANTE ============
+    const platoGroup = new THREE.Group();
+
+    // Plato principal
+    const platoGeom = new THREE.CylinderGeometry(1.15, 1.25, 0.08, 96);
+    const platoMat = new THREE.MeshStandardMaterial({
+      color: 0xfafafa,
+      roughness: 0.15,
+      metalness: 0.3
+    });
+    const plato = new THREE.Mesh(platoGeom, platoMat);
+    plato.position.y = -0.72;
+    plato.castShadow = true;
+    plato.receiveShadow = true;
+    platoGroup.add(plato);
+
+    // Borde del plato (anillo dorado)
+    const bordeGeom = new THREE.TorusGeometry(1.2, 0.03, 16, 96);
+    const bordeMat = new THREE.MeshStandardMaterial({
+      color: 0xffd700,
+      roughness: 0.2,
+      metalness: 0.9
+    });
+    const borde = new THREE.Mesh(bordeGeom, bordeMat);
+    borde.rotation.x = Math.PI / 2;
+    borde.position.y = -0.68;
+    borde.castShadow = true;
+    platoGroup.add(borde);
+
+    // Base del plato
+    const baseGeom = new THREE.CylinderGeometry(0.5, 0.6, 0.3, 48);
+    const baseMat = new THREE.MeshStandardMaterial({
+      color: 0xf5f5f5,
+      roughness: 0.2,
+      metalness: 0.4
+    });
+    const basePie = new THREE.Mesh(baseGeom, baseMat);
+    basePie.position.y = -0.9;
+    basePie.castShadow = true;
+    basePie.receiveShadow = true;
+    platoGroup.add(basePie);
+
+    scene.add(platoGroup);
+
+    // ============ PASTEL ============
+    const pastelGroup = new THREE.Group();
+
+    // Capa inferior
+    const capaInferiorGeom = new THREE.CylinderGeometry(0.85, 0.95, 0.45, 80);
+    const capaInferiorMat = new THREE.MeshStandardMaterial({
+      color: config.bizcocho,
+      roughness: 0.55,
+      metalness: 0.02
+    });
+    const capaInferior = new THREE.Mesh(capaInferiorGeom, capaInferiorMat);
+    capaInferior.position.y = -0.3;
+    capaInferior.castShadow = true;
+    capaInferior.receiveShadow = true;
+    pastelGroup.add(capaInferior);
+
+    // Relleno cremoso (visible entre capas)
+    const rellenoGeom = new THREE.CylinderGeometry(0.87, 0.87, 0.06, 80);
+    const rellenoMat = new THREE.MeshStandardMaterial({
+      color: 0xfff8dc,
+      roughness: 0.25,
+      metalness: 0.05
+    });
+    const relleno = new THREE.Mesh(rellenoGeom, rellenoMat);
+    relleno.position.y = -0.06;
+    pastelGroup.add(relleno);
+
+    // Capa superior
+    const capaSuperiorGeom = new THREE.CylinderGeometry(0.82, 0.87, 0.4, 80);
+    const capaSuperiorMat = new THREE.MeshStandardMaterial({
+      color: config.bizcocho,
+      roughness: 0.55,
+      metalness: 0.02
+    });
+    const capaSuperior = new THREE.Mesh(capaSuperiorGeom, capaSuperiorMat);
+    capaSuperior.position.y = 0.17;
+    capaSuperior.castShadow = true;
+    capaSuperior.receiveShadow = true;
+    pastelGroup.add(capaSuperior);
+
+    // Cobertura superior (ganache/crema)
+    const coberturaGeom = new THREE.CylinderGeometry(0.84, 0.84, 0.1, 80);
+    const coberturaMat = new THREE.MeshStandardMaterial({
+      color: config.cobertura,
+      roughness: 0.2,
+      metalness: 0.08
+    });
+    const cobertura = new THREE.Mesh(coberturaGeom, coberturaMat);
+    cobertura.position.y = 0.42;
+    cobertura.castShadow = true;
+    pastelGroup.add(cobertura);
+
+    // Borde de cobertura (más grueso en el borde)
+    const bordeCoberturaGeom = new THREE.TorusGeometry(0.83, 0.04, 16, 80);
+    const bordeCoberturaMat = new THREE.MeshStandardMaterial({
+      color: config.cobertura,
+      roughness: 0.18,
+      metalness: 0.1
+    });
+    const bordeCobertura = new THREE.Mesh(bordeCoberturaGeom, bordeCoberturaMat);
+    bordeCobertura.rotation.x = Math.PI / 2;
+    bordeCobertura.position.y = 0.42;
+    pastelGroup.add(bordeCobertura);
+
+    // Goteo de cobertura (gotas que caen por los lados)
+    for (let i = 0; i < 8; i++) {
+      const angle = (i / 8) * Math.PI * 2 + Math.random() * 0.3;
+      const gotaGeom = new THREE.CapsuleGeometry(0.03, 0.08, 4, 8);
+      const gotaMat = new THREE.MeshStandardMaterial({
+        color: config.cobertura,
+        roughness: 0.15,
+        metalness: 0.1
+      });
+      const gota = new THREE.Mesh(gotaGeom, gotaMat);
+      gota.position.x = Math.cos(angle) * 0.82;
+      gota.position.z = Math.sin(angle) * 0.82;
+      gota.position.y = 0.28;
+      gota.rotation.z = (Math.random() - 0.5) * 0.4;
+      gota.rotation.x = (Math.random() - 0.5) * 0.4;
+      pastelGroup.add(gota);
+    }
+
+    // ============ DECORACIONES ============
+    // Bolitas de crema en el borde
+    for (let i = 0; i < 16; i++) {
+      const angle = (i / 16) * Math.PI * 2;
+      const bolitaGeom = new THREE.SphereGeometry(0.045, 24, 24);
+      const bolitaMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(config.decoracion),
+        roughness: 0.2,
+        metalness: 0.15
+      });
+      const bolita = new THREE.Mesh(bolitaGeom, bolitaMat);
+      bolita.position.x = Math.cos(angle) * 0.82;
+      bolita.position.z = Math.sin(angle) * 0.82;
+      bolita.position.y = 0.48;
+      bolita.castShadow = true;
+      pastelGroup.add(bolita);
+    }
+
+    // Cerezas (frutas decorativas)
+    for (let i = 0; i < 5; i++) {
+      const angle = (i / 5) * Math.PI * 2 + 0.3;
+      const cerezaGroup = new THREE.Group();
+
+      // Cereza
+      const cerezaGeom = new THREE.SphereGeometry(0.06, 24, 24);
+      const cerezaMat = new THREE.MeshStandardMaterial({
+        color: 0xdc143c,
+        roughness: 0.15,
+        metalness: 0.3
+      });
+      const cereza = new THREE.Mesh(cerezaGeom, cerezaMat);
+      cereza.position.y = 0.03;
+      cerezaGroup.add(cereza);
+
+      // Tallo
+      const talloGeom = new THREE.CylinderGeometry(0.008, 0.008, 0.12, 8);
+      const talloMat = new THREE.MeshStandardMaterial({ color: 0x228b22, roughness: 0.5 });
+      const tallo = new THREE.Mesh(talloGeom, talloMat);
+      tallo.position.y = 0.1;
+      tallo.rotation.z = 0.3;
+      cerezaGroup.add(tallo);
+
+      cerezaGroup.position.x = Math.cos(angle) * 0.55;
+      cerezaGroup.position.z = Math.sin(angle) * 0.55;
+      cerezaGroup.position.y = 0.46;
+      cerezaGroup.rotation.y = angle;
+      pastelGroup.add(cerezaGroup);
+    }
+
+    // Hojas de menta
+    for (let i = 0; i < 6; i++) {
+      const angle = (i / 6) * Math.PI * 2 + 0.5;
+      const hojaGeom = new THREE.SphereGeometry(0.04, 8, 4);
+      hojaGeom.scale(1, 0.3, 2);
+      const hojaMat = new THREE.MeshStandardMaterial({
+        color: 0x228b22,
+        roughness: 0.3,
+        metalness: 0.1
+      });
+      const hoja = new THREE.Mesh(hojaGeom, hojaMat);
+      hoja.position.x = Math.cos(angle) * 0.65;
+      hoja.position.z = Math.sin(angle) * 0.65;
+      hoja.position.y = 0.47;
+      hoja.rotation.y = -angle + Math.PI / 2;
+      hoja.rotation.z = 0.4;
+      pastelGroup.add(hoja);
+    }
+
+    // ============ VELAS ============
+    for (let i = 0; i < 3; i++) {
+      const angle = (i / 3) * Math.PI * 2 + 0.8;
+      const velaGroup = new THREE.Group();
+
+      // Vela
+      const velaGeom = new THREE.CylinderGeometry(0.03, 0.03, 0.35, 20);
+      const velaMat = new THREE.MeshStandardMaterial({
+        color: i === 0 ? 0xfffacd : i === 1 ? 0xffe4e1 : 0xe0f0ff,
+        roughness: 0.3,
+        metalness: 0.1
+      });
+      const vela = new THREE.Mesh(velaGeom, velaMat);
+      vela.position.y = 0.17;
+      vela.castShadow = true;
+      velaGroup.add(vela);
+
+      // Rayitas de la vela
+      for (let j = 0; j < 3; j++) {
+        const rayaGeom = new THREE.TorusGeometry(0.031, 0.005, 8, 20);
+        const rayaMat = new THREE.MeshStandardMaterial({
+          color: 0xffd700,
+          roughness: 0.2,
+          metalness: 0.6
+        });
+        const raya = new THREE.Mesh(rayaGeom, rayaMat);
+        raya.rotation.x = Math.PI / 2;
+        raya.position.y = 0.05 + j * 0.1;
+        velaGroup.add(raya);
+      }
+
+      // Pabilo
+      const pabiloGeom = new THREE.CylinderGeometry(0.005, 0.005, 0.04, 8);
+      const pabiloMat = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.8 });
+      const pabilo = new THREE.Mesh(pabiloGeom, pabiloMat);
+      pabilo.position.y = 0.36;
+      velaGroup.add(pabilo);
+
+      // Llama (esfera brillante)
+      const llamaGeom = new THREE.SphereGeometry(0.04, 16, 16);
+      const llamaMat = new THREE.MeshStandardMaterial({
+        color: 0xff8c00,
+        emissive: 0xff4500,
+        emissiveIntensity: 2,
+        roughness: 0.1
+      });
+      const llama = new THREE.Mesh(llamaGeom, llamaMat);
+      llama.position.y = 0.4;
+      llama.name = 'llama' + i;
+      velaGroup.add(llama);
+
+      // Brillo de la llama
+      const brilloGeom = new THREE.SphereGeometry(0.06, 16, 16);
+      const brilloMat = new THREE.MeshBasicMaterial({
+        color: 0xffa500,
+        transparent: true,
+        opacity: 0.3
+      });
+      const brillo = new THREE.Mesh(brilloGeom, brilloMat);
+      brillo.position.y = 0.4;
+      brillo.name = 'brillo' + i;
+      velaGroup.add(brillo);
+
+      velaGroup.position.x = Math.cos(angle) * 0.3;
+      velaGroup.position.z = Math.sin(angle) * 0.3;
+      velaGroup.position.y = 0.46;
+      pastelGroup.add(velaGroup);
+    }
+
+    // ============ CHISPAS DE COLORES ============
+    const chispasGroup = new THREE.Group();
+    const chispaColores = [0xff0000, 0x00ff00, 0x0000ff, 0xffff00, 0xff69b4, 0x00ffff, 0xffa500, 0x800080];
+
+    for (let i = 0; i < 40; i++) {
+      const chispaGeom = new THREE.CylinderGeometry(0.008, 0.008, 0.04, 6);
+      const chispaMat = new THREE.MeshStandardMaterial({
+        color: chispaColores[Math.floor(Math.random() * chispaColores.length)],
+        roughness: 0.3,
+        metalness: 0.5
+      });
+      const chispa = new THREE.Mesh(chispaGeom, chispaMat);
+
+      const radius = 0.2 + Math.random() * 0.55;
+      const angle = Math.random() * Math.PI * 2;
+      chispa.position.x = Math.cos(angle) * radius;
+      chispa.position.z = Math.sin(angle) * radius;
+      chispa.position.y = 0.44 + Math.random() * 0.06;
+      chispa.rotation.x = Math.random() * Math.PI;
+      chispa.rotation.y = Math.random() * Math.PI;
+      chispa.rotation.z = Math.random() * Math.PI;
+      chispasGroup.add(chispa);
+    }
+    pastelGroup.add(chispasGroup);
+
+    // ============ SUPERFICIE (MESA) ============
+    const mesaGeom = new THREE.CircleGeometry(6, 64);
+    const mesaMat = new THREE.MeshStandardMaterial({
+      color: 0x2a1f14,
+      roughness: 0.6,
+      metalness: 0.1
+    });
+    const mesa = new THREE.Mesh(mesaGeom, mesaMat);
+    mesa.rotation.x = -Math.PI / 2;
+    mesa.position.y = -1.3;
+    mesa.receiveShadow = true;
+    scene.add(mesa);
+
+    scene.add(pastelGroup);
+
+    // ============ RESIZE ============
+    function resize() {
+      const width = viewer.clientWidth;
+      const height = viewer.clientHeight || 520;
+      renderer.setSize(width, height);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // ============ ANIMACIÓN ============
+    let autoRotateEnabled = false;
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const time = Date.now() * 0.001;
+
+      if (autoRotateEnabled) {
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.5;
+      } else {
+        controls.autoRotate = false;
+      }
+
+      // Animar llamas
+      pastelGroup.traverse((child) => {
+        if (child.name && child.name.startsWith('llama')) {
+          child.scale.setScalar(1 + Math.sin(time * 10 + parseInt(child.name.slice(-1))) * 0.25);
+          child.position.y = 0.4 + Math.sin(time * 12 + parseInt(child.name.slice(-1))) * 0.015;
+        }
+        if (child.name && child.name.startsWith('brillo')) {
+          child.material.opacity = 0.2 + Math.sin(time * 8) * 0.15;
+        }
+      });
+
+      // Animar chispas (rotación sutil)
+      chispasGroup.rotation.y += 0.003;
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // ============ FUNCIONES GLOBALES ============
+    window.resetView = () => {
+      camera.position.set(3.5, 2.8, 5.5);
+      controls.target.set(0, 0.25, 0);
+      controls.update();
+      autoRotateEnabled = false;
+      document.getElementById('btnAutoRotate').classList.remove('active');
+    };
+
+    window.toggleAutoRotate = () => {
+      autoRotateEnabled = !autoRotateEnabled;
+      const btn = document.getElementById('btnAutoRotate');
+      if (autoRotateEnabled) {
+        btn.classList.add('active');
+        btn.innerHTML = '<i class="bi bi-pause-circle"></i> Parar';
+      } else {
+        btn.classList.remove('active');
+        btn.innerHTML = '<i class="bi bi-arrow-repeat"></i> Auto-girar';
+      }
+    };
+
+    window.topView = () => {
+      camera.position.set(0, 6.5, 0.3);
+      controls.target.set(0, 0.2, 0);
+      controls.update();
+      autoRotateEnabled = false;
+      document.getElementById('btnAutoRotate').classList.remove('active');
+    };
+
+    window.frontView = () => {
+      camera.position.set(0, 1.5, 6.5);
+      controls.target.set(0, 0.2, 0);
+      controls.update();
+      autoRotateEnabled = false;
+      document.getElementById('btnAutoRotate').classList.remove('active');
+    };
+
+    window.closeUp = () => {
+      camera.position.set(0.8, 1.2, 1.8);
+      controls.target.set(0, 0.3, 0);
+      controls.update();
+      autoRotateEnabled = false;
+      document.getElementById('btnAutoRotate').classList.remove('active');
+    };
+  </script>
+</body>
+</html>
